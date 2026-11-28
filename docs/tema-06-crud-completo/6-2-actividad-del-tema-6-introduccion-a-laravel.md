@@ -25,9 +25,9 @@ Sigue los pasos a continuación. Verifica que todo funciona correctamente antes 
 
 ### 1. Preparar el entorno
 
-1. **Accede a tu proyecto Laravel.** Si no tienes un proyecto en marcha, puedes usar el que creaste en el Tema 4 o crear uno nuevo con `laravel new nombre_del_proyecto`.
+1. **Accede a tu proyecto Laravel.** Usa el mismo proyecto de los temas anteriores, dentro de tu entorno Docker. (No uses `laravel new`: en nuestro entorno los proyectos se crean con `composer create-project`, como en el apartado 2.3.)
 
-2. **Inicia el servidor.** Asegúrate de que tu servidor esté funcionando, inicia `docker compose up -d`.
+2. **Inicia el entorno.** Asegúrate de que los contenedores están en marcha con `docker compose up -d`. Los comandos de Artisan se ejecutan dentro del contenedor: `docker compose exec php php artisan ...`.
 
 3. **Crea una nueva migración y modelo para el recurso `Product`.** Utiliza el comando de Artisan para crear un modelo `Product` junto con su migración. Esto generará un archivo para crear la tabla de productos en la base de datos.
 
