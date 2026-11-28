@@ -16,41 +16,27 @@ Al finalizar la actividad, el alumno será capaz de:
 
 ## Instrucciones paso a paso
 
-### 1. Crear la migración y el modelo `Employee`
+!!! info "Trabajamos sobre la tabla `employees` del tema 4"
 
-1. Abre la terminal y crea el modelo junto con su migración:
+    En el curso original esta actividad creaba un modelo `Employee` y una tabla `employees` nuevos, con otros campos. Como en nuestro proyecto **ya existen** (actividades 4 y 5), `make:model Employee` fallaría y las dos tablas chocarían. Por eso aquí generamos datos para la tabla `employees` que ya tienes: `emp_id`, `emp_firstname`, `emp_lastname`, `emp_birth_date`, `emp_hire_date` y `salary`.
 
-    ```bash
-    php artisan make:model Employee -m
-    ```
+    Recuerda que los comandos de Artisan se ejecutan dentro del contenedor: `docker compose exec php php artisan ...`.
 
-2. En el archivo de migración generado (`database/migrations/xxxx_create_employees_table.php`), define la estructura de la tabla:
+### 1. Faker en castellano
 
-    ```php
-    public function up(): void
-    {
-       Schema::create('employees', function (Blueprint $table) {
-          $table->id();
-          $table->string('name');
-          $table->string('email')->unique();
-          $table->string('department');
-          $table->decimal('salary', 8, 2);
-          $table->timestamps();
-       });
-    }
-    ```
+Faker genera los datos en inglés salvo que le indiques otro idioma. En el archivo `.env` cambia:
 
-3. Ejecuta la migración para crear la tabla:
+```text
+APP_FAKER_LOCALE=es_ES
+```
 
-    ```bash
-    php artisan migrate
-    ```
+Así los nombres y apellidos serán españoles (Lucía, Martínez…).
 
 ---
 
-### 2. Configurar el modelo `Employee`
+### 2. Preparar el modelo `Employee` para usar factories
 
-Abre el archivo `app/Models/Employee.php` y modifica su contenido para permitir asignación masiva y el uso de factories:
+Abre `app/Models/Employee.php` y añade el *trait* `HasFactory`. El resto del modelo (tabla, clave primaria, `$fillable`, etc.) se queda como en el tema 4:
 
 ```php
 <?php
@@ -64,12 +50,7 @@ class Employee extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'name',
-        'email',
-        'department',
-        'salary'
-    ];
+    // ... propiedades del tema 4: $table, $primaryKey, $incrementing, $keyType, $fillable, $casts
 }
 ```
 
@@ -88,21 +69,26 @@ class Employee extends Model
     ```php
     public function definition(): array
     {
-       return [
-          'name' => $this->faker->name(),
-          'email' => $this->faker->unique()->safeEmail(),
-          'department' => $this->faker->randomElement(['IT', 'HR', 'Marketing', 'Sales', 'Finance']),
-          'salary' => $this->faker->numberBetween(20000, 60000),
-       ];
+        return [
+            // La clave no es autoincremental: la generamos nosotros, única y
+            // a partir de 1000 para no chocar con los empleados que ya tienes.
+            'emp_id' => fake()->unique()->numberBetween(1000, 9999),
+            'emp_firstname' => fake()->firstName(),
+            'emp_lastname' => fake()->lastName() . ' ' . fake()->lastName(),
+            'emp_birth_date' => fake()->dateTimeBetween('-60 years', '-20 years'),
+            'emp_hire_date' => fake()->dateTimeBetween('-15 years', 'now'),
+            'salary' => fake()->randomFloat(2, 20000, 60000),
+        ];
     }
     ```
 
 **Explicación rápida**:
 
-- `name()`: genera nombres reales.
-- `unique()->safeEmail()`: crea correos electrónicos válidos y únicos.
-- `randomElement()`: selecciona un valor aleatorio de la lista dada.
-- `numberBetween()`: crea un número entre los valores definidos.
+- `fake()` devuelve el generador de Faker (equivale a `$this->faker`).
+- `unique()`: no repite valores en la misma ejecución.
+- `firstName()` y `lastName()`: nombres y apellidos reales del idioma elegido.
+- `dateTimeBetween()`: una fecha aleatoria entre dos momentos.
+- `randomFloat(2, min, max)`: un número con 2 decimales entre los valores dados.
 
 ---
 
@@ -116,14 +102,14 @@ class Employee extends Model
 
 2. Abre `database/seeders/EmployeeSeeder.php` y añade:
 
-```php
-use App\Models\Employee;
+    ```php
+    use App\Models\Employee;
 
-public function run(): void
-{
-      Employee::factory()->count(100)->create();
-}
-```
+    public function run(): void
+    {
+        Employee::factory()->count(100)->create();
+    }
+    ```
 
 Esto generará **100 registros aleatorios** usando la factory.
 
@@ -131,51 +117,64 @@ Esto generará **100 registros aleatorios** usando la factory.
 
 ### 5. Registrar el seeder en `DatabaseSeeder`
 
-1. Abre `database/seeders/DatabaseSeeder.php` y añade la llamada al seeder recién creado:
+Abre `database/seeders/DatabaseSeeder.php`. Laravel ya trae ahí la creación de un usuario de prueba (`test@example.com`). Déjalo así y añade la llamada a tu seeder:
 
-    ```php
-    public function run(): void
-    {
-       $this->call(EmployeeSeeder::class);
-    }
-    ```
+```php
+public function run(): void
+{
+    User::firstOrCreate(
+        ['email' => 'test@example.com'],
+        ['name' => 'Test User', 'password' => bcrypt('password')]
+    );
+
+    $this->call(EmployeeSeeder::class);
+}
+```
+
+!!! warning "¿Por qué `firstOrCreate`?"
+
+    El email de `users` es único. Con el `User::factory()->create(...)` que trae Laravel, la segunda vez que ejecutes `db:seed` fallaría con «Duplicate entry 'test@example.com'». `firstOrCreate` solo lo crea si no existe.
 
 ---
 
 ### 6. Ejecutar los seeders
 
-1. Ejecuta todos los seeders registrados:
-
-    ```bash
-    php artisan db:seed
-    ```
-
-2. Si deseas ejecutar solo este seeder:
+1. Ejecuta solo el seeder de empleados:
 
     ```bash
     php artisan db:seed --class=EmployeeSeeder
     ```
 
-3. Verifica en tu herramienta de base de datos (DBeaver, VSCode o Workbench) que la tabla `employees` contiene **100 registros** generados automáticamente.
+2. O todos los seeders registrados en `DatabaseSeeder`:
+
+    ```bash
+    php artisan db:seed
+    ```
+
+3. Comprueba que se han añadido 100 empleados. Si tenías los 101 de las actividades 4 y 5, ahora habrá 201:
+
+    ```bash
+    docker compose exec mysql mysql -ualumno -palumno laravel -e "SELECT COUNT(*) FROM employees;"
+    ```
+
+    También puedes verlos en `/employees/by-id`, la página de la actividad 5.
 
 ---
 
 ### 7. (Opcional) Reiniciar las migraciones y seeders
 
-Si quieres limpiar la base de datos y volver a generar los datos desde cero:
-
 ```bash
 php artisan migrate:fresh --seed
 ```
 
-Esto borrará todas las tablas, volverá a crearlas y ejecutará automáticamente el seeder configurado en `DatabaseSeeder`.
+Esto **borra todas las tablas**, las vuelve a crear y ejecuta `DatabaseSeeder`. Ojo: perderás también los productos que hayas creado y los empleados importados de `employees.sql` (puedes volver a importarlos como en la actividad 5).
 
 ---
 
 ## Entrega
 
 - Captura del código del modelo, factory y seeder.
-- Captura de la tabla `employees` mostrando al menos 10 registros generados.
+- Captura de la tabla `employees` (o de `/employees/by-id`) mostrando al menos 10 registros generados.
 - Evidencia de ejecución del comando `php artisan db:seed`.
 
 ---
@@ -184,10 +183,9 @@ Esto borrará todas las tablas, volverá a crearlas y ejecutará automáticament
 
 | Criterio | Descripción | Peso |
 |---|---|---|
-| **Migración de `employees` creada correctamente** | Contiene los campos `id`, `name`, `email`, `department`, `salary`, `timestamps`. | 20 % |
-| **Modelo `Employee` configurado correctamente** | Usa `$fillable` y `HasFactory`. | 20 % |
-| **Factory funcional y coherente** | Genera datos realistas usando Faker (nombre, email, departamento, salario). | 25 % |
-| **Seeder funcional** | Crea 100 empleados correctamente y está registrado en `DatabaseSeeder.php`. | 25 % |
-| **Verificación y ejecución** | Evidencia de ejecución (`php artisan db:seed`) y datos visibles en la base de datos. | 10 % |
+| **Modelo `Employee` preparado** | Añade `HasFactory` y conserva la configuración del tema 4. | 20 % |
+| **Factory funcional y coherente** | Genera todos los campos de `employees`, con `emp_id` único y datos realistas en castellano. | 30 % |
+| **Seeder funcional** | Crea 100 empleados y está registrado en `DatabaseSeeder.php` sin romper el usuario de prueba. | 30 % |
+| **Verificación y ejecución** | Evidencia de `php artisan db:seed` y de los datos en la base de datos o en el listado. | 20 % |
 
 **Total: 100 %**
