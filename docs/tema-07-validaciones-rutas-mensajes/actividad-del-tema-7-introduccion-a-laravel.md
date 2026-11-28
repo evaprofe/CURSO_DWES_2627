@@ -26,7 +26,7 @@ Sigue las indicaciones en orden. Trabaja sobre tu proyecto del CRUD de productos
 
 ### 1. Crear el FormRequest personalizado
 
-1. Genera una nueva clase de validación `StoreProductRequest`
+1. Genera una nueva clase de validación `StoreProductRequest` con `php artisan make:request StoreProductRequest` (se crea en `app/Http/Requests/`). En su método `authorize()` devuelve `true`; si lo dejas en `false`, todas las peticiones darán error 403.
 
 2. Añade las siguientes reglas de validación:
 
@@ -57,11 +57,11 @@ Mensajes:
 
 ### 3. Mostrar errores en los formularios
 
-1. En los formularios de creación y edición de productos muestra una lista con los errores de validación al inicio del formulario. Si no hay errores no mestrestes nada.
+1. En los formularios de creación y edición de productos muestra una lista con los errores de validación al inicio del formulario. Si no hay errores, no muestres nada.
 
 2. Los errores estarán en un `div` con la clase `alert alert-danger`. Puedes utilizar CSS para darle estilo.
 
-3. Debajo de cada campo del formulario, muestra el error específico usando la directiva `@error`. Estos errores pueden mostrase en una etiqueta `<small>` o algún contenedor `<div>` como prefieras. Tendrán el estilo `alert alert-danger` o un estilo personalizado. Podemos usar CSS para darle estilo.
+3. Debajo de cada campo del formulario, muestra el error específico usando la directiva `@error`. Estos errores pueden mostrarse en una etiqueta `<small>` o algún contenedor `<div>` como prefieras. Tendrán el estilo `alert alert-danger` o un estilo personalizado. Podemos usar CSS para darle estilo.
 
 4. Recuerda usar `old()` para mantener los valores introducidos por el usuario en caso de error de validación.
 
@@ -122,7 +122,7 @@ Entregar un documento pdf con la siguiente información:
 | Criterio | Descripción | Peso |
 |---|---|---|
 | **FormRequest y reglas** | Se ha creado y configurado correctamente la clase `StoreProductRequest` con todas las reglas solicitadas. | 25 % |
-| **Controlador actualizado** | Los métodos `store`, `update` y `destroy` utilizan `$request->validated()` y devuelven mensajes flash. | 25 % |
+| **Controlador actualizado** | `store` y `update` usan el `StoreProductRequest` y `$request->validated()`; `store`, `update` y `destroy` devuelven mensajes flash. | 25 % |
 | **Gestión de errores en formularios** | Se muestran correctamente los errores generales y por campo; los valores se mantienen con `old()`. | 25 % |
 | **Mensajes flash y partial** | Se han implementado correctamente los mensajes de éxito y error mediante `session()` e inclusión del partial. | 15 % |
 | **Verificación y prueba final** | El CRUD funciona completamente y las rutas están correctamente registradas. | 10 % |
