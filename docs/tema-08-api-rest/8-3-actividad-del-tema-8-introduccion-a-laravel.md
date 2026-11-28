@@ -95,7 +95,7 @@ Si no tienes ya una tabla `products`, crea una nueva migración y el modelo asoc
 1. En `routes/api.php`, crea las rutas para manejar los productos con `apiResource` (fíjate en el `use` del controlador de la carpeta `Api`):
 
     ```php
-    use App\Http\Controllers\\Api\\ProductController;
+    use App\Http\Controllers\Api\ProductController;
 
     Route::apiResource('products', ProductController::class);
     ```
