@@ -170,7 +170,7 @@ Probamos las rutas en el navegador, debemos ver las páginas HTML que hemos crea
 
 Podemos darnos cuenta que todas las páginas comparten más del 90% de su estructura HTML, y eso es poco eficiente. Cualquier cambio en la cabecera o pie de página, tendríamos que hacerlo en cada archivo. Para ello `blade` nos permite crear un **layout** base que contenga la estructura común de las páginas, y que pueda ser reutilizado en todas las vistas.
 
-Los `layouts` son plantillas que contienen la estructura común de las páginas. En Laravel, los layouts se crean en la carpeta `resources/views/landing/layouts/`.
+Los `layouts` son plantillas que contienen la estructura común de las páginas. Laravel no obliga a ninguna carpeta concreta; en este ejemplo guardaremos el layout en `resources/views/landing/layouts/landing.blade.php`. Por eso las vistas lo llaman con `@extends('landing.layouts.landing')`: carpeta `landing`, subcarpeta `layouts`, archivo `landing`, separados por puntos.
 
 !!! note "Ejemplo de layout base. `landing.blade.php`"
 
@@ -264,7 +264,7 @@ Ahora hacemos lo mismo con las otras vistas:
 
 ## Añadir un menú de navegación
 
-Ahora vamos a poner en práctica lo aprendido anteriormente. Vamos a añadir un menú a nuestra páginas. Como en todas las páginas el menú es el mismo, lo añadiremos al layout. De esta manera vemos que añadieno el menú en un solo logar nos vale para todas las páginas. Solo hay que mantener un menú, siento insistir en lo mismo pero es muy importante.
+Ahora vamos a poner en práctica lo aprendido anteriormente. Vamos a añadir un menú a nuestra páginas. Como en todas las páginas el menú es el mismo, lo añadiremos al layout. De esta manera vemos que añadiendo el menú en un solo lugar nos vale para todas las páginas. Solo hay que mantener un menú; siento insistir en lo mismo, pero es muy importante.
 
 En el layout, dentro del `header`, incluimos el menú de navegación:
 
@@ -316,7 +316,7 @@ Podemos probarlo y puede funcionar. Pero no es la mejor forma de hacerlo. Puede 
 
 ## Uso de Partials
 
-Pero aún podemos mejorar más el código. En un sitio web podemos tener más de una plantilla y el menú repite en todas ellas. Si queremos cambiar el menú, tendríamos que hacerlo en cada layout. Para evitar esto, `blade` nos permite crear **partials**. Utilizaresmos una plantilla llamada `_partials` para guardar fragmentos de código reutilizables, como el menú de navegación. En algunas carpetas `laravel` aconseja utilizar `_` para que siempre estén al principio del listado de archivos.
+Pero aún podemos mejorar más el código. En un sitio web podemos tener más de una plantilla y el menú repite en todas ellas. Si queremos cambiar el menú, tendríamos que hacerlo en cada layout. Para evitar esto, `blade` nos permite crear **partials**. Utilizaremos una carpeta llamada `_partials` para guardar fragmentos de código reutilizables, como el menú de navegación. En algunas carpetas `laravel` aconseja utilizar `_` para que siempre estén al principio del listado de archivos.
 
 En `resources/views/_partials/`, creamos un archivo `nav.blade.php` para el menú:
 
