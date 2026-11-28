@@ -69,10 +69,14 @@ class Employee extends Model
     ```php
     public function definition(): array
     {
+        // La clave no es autoincremental: la damos nosotros.
+        // Empezamos en el mayor emp_id que ya hay en la tabla + 1 (y como mínimo en 1000),
+        // así nunca se repite aunque ejecutes el seeder varias veces.
+        static $siguienteId = null;
+        $siguienteId ??= max(1000, (int) Employee::max('emp_id') + 1);
+
         return [
-            // La clave no es autoincremental: la generamos nosotros, única y
-            // a partir de 1000 para no chocar con los empleados que ya tienes.
-            'emp_id' => fake()->unique()->numberBetween(1000, 9999),
+            'emp_id' => $siguienteId++,
             'emp_firstname' => fake()->firstName(),
             'emp_lastname' => fake()->lastName() . ' ' . fake()->lastName(),
             'emp_birth_date' => fake()->dateTimeBetween('-60 years', '-20 years'),
@@ -85,7 +89,8 @@ class Employee extends Model
 **Explicación rápida**:
 
 - `fake()` devuelve el generador de Faker (equivale a `$this->faker`).
-- `unique()`: no repite valores en la misma ejecución.
+- `static $siguienteId`: una variable que conserva su valor entre llamada y llamada; cada empleado recibe el siguiente número. Necesitas `use App\Models\Employee;` al principio del archivo.
+- ¿Por qué no `fake()->unique()->numberBetween(...)`? Porque `unique()` solo evita repetidos **dentro de la misma ejecución**: la segunda vez que lanzas el seeder puede volver a sacar un número que ya está en la tabla y falla con «Duplicate entry … for key 'employees.PRIMARY'».
 - `firstName()` y `lastName()`: nombres y apellidos reales del idioma elegido.
 - `dateTimeBetween()`: una fecha aleatoria entre dos momentos.
 - `randomFloat(2, min, max)`: un número con 2 decimales entre los valores dados.
