@@ -38,20 +38,19 @@ DB_PASSWORD=contraseña
 | DB_USERNAME | Usuario para conectarse a la base de datos |
 | DB_PASSWORD | Contraseña del usuario |
 
-Cada vez que modifiques `.env`, debes reiniciar los contenedores Docker para aplicar cambios. Este fichero está en la raíz del proyecto y no debe ser compartido públicamente, ya que contiene información sensible. Tampoco se almacena en el repositorio de Git, ya que está en el `.gitignore`. Para compartir la configuración, se puede crear un archivo `.env.example` con los parámetros necesarios, pero sin datos sensibles. Este archivo sirve como plantilla para que otros desarrolladores creen su propio `.env`. De esta manera evitamos compartir información sensible y mantenemos la seguridad del proyecto.
+Los cambios en `.env` se aplican en la siguiente petición; no hace falta reiniciar los contenedores (salvo que hayas ejecutado `php artisan config:cache`, en cuyo caso hay que ejecutar `php artisan config:clear`). Este fichero está en la raíz del proyecto y no debe ser compartido públicamente, ya que contiene información sensible. Tampoco se almacena en el repositorio de Git, ya que está en el `.gitignore`. Para compartir la configuración, se puede crear un archivo `.env.example` con los parámetros necesarios, pero sin datos sensibles. Este archivo sirve como plantilla para que otros desarrolladores creen su propio `.env`. De esta manera evitamos compartir información sensible y mantenemos la seguridad del proyecto.
 
-Recuerda, antes de tocar el fichero `.env`, hacer una copia del mismo como `.env.example` para que otros desarrolladores puedan usarlo como plantilla. Así, cada uno podrá crear su propio `.env` con sus credenciales y configuraciones específicas.
+Laravel ya trae un archivo `.env.example` con todos los parámetros y sin datos sensibles; ese sí se sube al repositorio y sirve de plantilla.
 
-```bash
-cp .env .env.example
-```
+!!! danger "No copies tu `.env` encima de `.env.example`"
 
-Esto crea una copia del archivo `.env` como `.env.example`. Este último puede ser compartido en el repositorio, pero no debe contener información sensible. Puedes añadir comentarios en el `.env.example` para explicar cada parámetro.
+    Tu `.env` contiene la `APP_KEY` y las contraseñas. Si haces `cp .env .env.example`, esos datos acabarán publicados en GitHub con el siguiente commit. Si quieres documentar un parámetro nuevo, añádelo a mano a `.env.example` **sin** su valor real.
 
-Luego, cada desarrollador puede copiar el `.env.example` a `.env` y modificarlo según sus necesidades.
+Cuando alguien clona el proyecto, crea su propio `.env` a partir de la plantilla y genera su clave:
 
 ```bash
 cp .env.example .env
+php artisan key:generate
 ```
 
 Esto crea un nuevo archivo `.env` basado en el ejemplo. Asegúrate de que el `.env` no se suba al repositorio, ya que contiene información sensible como contraseñas y claves de API.
@@ -96,7 +95,7 @@ Creamos la base de datos `laravel`:
 
     ```sql
     CREATE DATABASE `laravel`
-        DEFAULT SET = 'utf8mb4';
+        CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
     ```
 
 Puedes comprobar `SHOW DATABASES;` para ver que la base de datos ha sido creada correctamente.
@@ -120,9 +119,11 @@ Puedes comprobar `SHOW DATABASES;` para ver que la base de datos ha sido creada 
     ```
 
     ```sql
-    GRANT ALL PRIVILEGES ON *.* TO 'alumno'@'%' IDENTIFIED BY 'alumno' WITH GRANT OPTION;
+    GRANT ALL PRIVILEGES ON *.* TO 'alumno'@'%' WITH GRANT OPTION;
     FLUSH PRIVILEGES;
     ```
+
+    (En MySQL 8 el `GRANT` ya no admite `IDENTIFIED BY`. Si hiciste el paso 6 del apartado 2.2, el usuario `alumno` ya tiene estos permisos y este error no te saldrá.)
 
     Ahora puedes volver a crear la base de datos `Laravel` sin problemas.
 
@@ -148,7 +149,7 @@ Si no lo hiciste anteriormente es el momento de crear la base de datos `Laravel`
 
     ```sql
     CREATE DATABASE `laravel`
-        DEFAULT CHARACTER SET = 'utf8mb4';
+        CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
     ```
 
 Recuerda que en nuestro entorno para ejecutar comandos de Artisan, debes entrar en el contenedor de PHP. Para ello, ejecuta:

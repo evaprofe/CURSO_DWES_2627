@@ -17,7 +17,7 @@ Al finalizar, serás capaz de:
 
 ## Requisitos previos
 
-1. **Base de datos**: acceso a la base `laravel`.
+1. **Base de datos**: acceso a la base `laravel` (la que creaste en el tema 4 y tienes en `DB_DATABASE` del `.env`).
 
 2. **Tabla `employees`** creada mediante migraciones (del Tema 4) con la siguiente estructura:
 
@@ -28,7 +28,7 @@ Al finalizar, serás capaz de:
 | `emp_lastname` | `string(100)` | No nulo |
 | `emp_birth_date` | `date` | No nulo |
 | `emp_hire_date` | `date` | No nulo |
-| `salary` | `float` | Puede ser nulo |
+| `salary` | `float` | No nulo (como en la actividad del tema 4) |
 | `created_at` | `timestamp` | Automático |
 | `updated_at` | `timestamp` | Automático |
 
@@ -42,7 +42,17 @@ Al finalizar, serás capaz de:
 
     ![Extensiones para VSCode](../assets/beteta/T05/img02.png)
 
-Datos de prueba: En los recursos de esta actividad hay un fichero [`employees.sql`](https://jbeteta-ies.github.io/2025_Laravel_32/content/T05/resources/employees.sql) con 100 empleados ficticios para importar en la tabla `employees`.
+Datos de prueba: En los recursos de esta actividad hay un fichero [`employees.sql`](../assets/beteta/T05/employees.sql) con 100 empleados ficticios para importar en la tabla `employees`.
+
+!!! tip "Importarlo desde la terminal, sin extensiones"
+
+    Guarda `employees.sql` en la carpeta `docker/scripts/` de tu proyecto (dentro del contenedor de MySQL es `/scripts`) y ejecuta:
+
+    ```bash
+    docker compose exec mysql sh -c "mysql -ualumno -palumno laravel < /scripts/employees.sql"
+    ```
+
+    Para comprobarlo: `docker compose exec mysql mysql -ualumno -palumno laravel -e "SELECT COUNT(*) FROM employees;"` debe devolver `100`.
 
 ---
 
@@ -63,7 +73,7 @@ Métodos a implementar:
 
 3. **Subconjunto por letra inicial de apellido** Nombre sugerido del método: `lastNameStartsWith`. Comportamiento: devuelve solo los empleados cuyo `emp_lastname` **empiece por la letra “A”**, ordenados por `emp_lastname` y `emp_firstname` (ascendente). **Nota**: en este tema el valor “A” es fijo. Las rutas con parámetros dinámicos se verán más adelante.
 
-4. **Subconjunto por año de nacimiento** Nombre sugerido del método: `bornIn`. Comportamiento: devuelve solo los empleados **nacidos en el año 1980**, ordenados por `emp_lastname` y `emp_firstname` (ascendente). **Nota**: el año “1980” es fijo en esta práctica (los parámetros dinámicos se verán más adelante).
+4. **Subconjunto por año de nacimiento** Nombre sugerido del método: `bornIn`. Comportamiento: devuelve solo los empleados **nacidos en el año 1990**, ordenados por `emp_lastname` y `emp_firstname` (ascendente). **Nota**: el año “1990” es fijo en esta práctica (los parámetros dinámicos se verán más adelante).
 
 Todos los métodos devolverán la misma vista (ver punto 3) y **no** deben repetir lógica de presentación en el controlador.
 
