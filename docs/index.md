@@ -27,6 +27,10 @@ hide:
 
 [**10. Despliegue Web**<span>Publicación de aplicaciones</span>](tema-10-despliegue/10-1-introduccion-al-despliegue-de-aplicaciones-web-introduccion-a-laravel.md)
 
+[**11. Login y Roles**<span>Breeze, roles y middleware</span>](tema-11-login-roles/11-1-login-y-roles.md)
+
+[**🏁 Proyecto final**<span>Gestión de préstamos</span>](proyecto-final/proyecto-final-prestamos.md)
+
 </div>
 
 
