@@ -184,13 +184,13 @@ Esto **borra todas las tablas**, las vuelve a crear y ejecuta `DatabaseSeeder`. 
 
 ---
 
-## Rúbrica de evaluación
+## Calificación
 
-| Criterio | Descripción | Peso |
-|---|---|---|
-| **Modelo `Employee` preparado** | Añade `HasFactory` y conserva la configuración del tema 4. | 20 % |
-| **Factory funcional y coherente** | Genera todos los campos de `employees`, con `emp_id` único y datos realistas en castellano. | 30 % |
-| **Seeder funcional** | Crea 100 empleados y está registrado en `DatabaseSeeder.php` sin romper el usuario de prueba. | 30 % |
-| **Verificación y ejecución** | Evidencia de `php artisan db:seed` y de los datos en la base de datos o en el listado. | 20 % |
+Esta actividad se califica como **Hecho / No hecho**. Está **hecha** si cumple todos estos puntos:
 
-**Total: 100 %**
+- **Modelo `Employee` preparado**: añade `HasFactory` y conserva la configuración del tema 4.
+- **Factory funcional y coherente**: genera todos los campos de `employees`, con `emp_id` único y datos realistas en castellano.
+- **Seeder funcional**: crea 100 empleados y está registrado en `DatabaseSeeder.php` sin romper el usuario de prueba.
+- **Verificación y ejecución**: evidencia de `php artisan db:seed` y de los datos en la base de datos o en el listado.
+
+Si falta alguno, la actividad queda como **No hecho**.

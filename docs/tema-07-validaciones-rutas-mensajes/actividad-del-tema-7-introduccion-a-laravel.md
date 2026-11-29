@@ -117,14 +117,14 @@ Entregar un documento pdf con la siguiente información:
 
 ---
 
-## Rúbrica de evaluación
+## Calificación
 
-| Criterio | Descripción | Peso |
-|---|---|---|
-| **FormRequest y reglas** | Se ha creado y configurado correctamente la clase `StoreProductRequest` con todas las reglas solicitadas. | 25 % |
-| **Controlador actualizado** | `store` y `update` usan el `StoreProductRequest` y `$request->validated()`; `store`, `update` y `destroy` devuelven mensajes flash. | 25 % |
-| **Gestión de errores en formularios** | Se muestran correctamente los errores generales y por campo; los valores se mantienen con `old()`. | 25 % |
-| **Mensajes flash y partial** | Se han implementado correctamente los mensajes de éxito y error mediante `session()` e inclusión del partial. | 15 % |
-| **Verificación y prueba final** | El CRUD funciona completamente y las rutas están correctamente registradas. | 10 % |
+Esta actividad se califica como **Hecho / No hecho**. Está **hecha** si cumple todos estos puntos:
 
-**Total: 100 %**
+- **FormRequest y reglas**: se ha creado y configurado correctamente la clase `StoreProductRequest` con todas las reglas solicitadas.
+- **Controlador actualizado**: `store` y `update` usan el `StoreProductRequest` y `$request->validated()`; `store`, `update` y `destroy` devuelven mensajes flash.
+- **Gestión de errores en formularios**: se muestran correctamente los errores generales y por campo; los valores se mantienen con `old()`.
+- **Mensajes flash y partial**: se han implementado correctamente los mensajes de éxito y error mediante `session()` e inclusión del partial.
+- **Verificación y prueba final**: el CRUD funciona completamente y las rutas están correctamente registradas.
+
+Si falta alguno, la actividad queda como **No hecho**.

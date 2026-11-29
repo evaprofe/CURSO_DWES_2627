@@ -47,14 +47,16 @@ Construir un mini-sitio con **Home (landing)**, **Contact** y **Services** utili
 
     - Define las rutas **`/`**, **`/contact`** y **`/services`** para mostrar las vistas con Blade.
 
-6. Rúbrica de evaluación
+6. **Calificación**
 
-    - **Estructura común**: layout. (20%)
-    - **partials**: uso de partials para la navbar y footer. (20%)
-    - **Uso de componentes**: tarjetas de ciudades como componentes. (20%)
-    - **Contenido y formato**: imágenes, textos, enlaces y CSS básico. (10%)
-    - **Rutas y navegación**: rutas definidas y navegación funcional. (20%)
-    - **Calidad del código**: buenas prácticas en Blade y PHP. (10%)
+    La actividad se califica como **Hecho / No hecho**. Está **hecha** si cumple todos estos puntos (si falta alguno, queda como **No hecho**):
+
+    - **Estructura común**: layout.
+    - **Partials**: uso de partials para la navbar y el footer.
+    - **Uso de componentes**: tarjetas de ciudades como componentes.
+    - **Contenido y formato**: imágenes, textos, enlaces y CSS básico.
+    - **Rutas y navegación**: rutas definidas y navegación funcional.
+    - **Calidad del código**: buenas prácticas en Blade y PHP.
 
 > Requisitos de calidad: estructura semántica (encabezados, listas, enlaces), textos alternativos en imágenes, coherencia visual entre páginas y navegación funcional.
 

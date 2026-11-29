@@ -123,14 +123,14 @@ Sube a la plataforma de Moodle los siguientes elementos:
 
 ---
 
-## Rúbrica de evaluación
+## Calificación
 
-| Criterio | Descripción | Peso |
-|---|---|---|
-| **Migración inicial creada** | La migración `create_employees_table` se ha generado correctamente y contiene los campos indicados. | 25 % |
-| **Migración de modificación** | Se ha creado y ejecutado correctamente la migración que añade el campo `salary`. | 25 % |
-| **Modelo `Employee` configurado** | El modelo está correctamente vinculado a la tabla `employees` y usa `emp_id` como clave primaria. | 25 % |
-| **Comprensión del modelo** | El alumno demuestra entender el uso de propiedades como `$fillable`, `$primaryKey` o `$incrementing`. | 15 % |
-| **Prueba funcional** | Se demuestra que la inserción de un registro en la tabla se realiza correctamente. | 10 % |
+Esta actividad se califica como **Hecho / No hecho**. Está **hecha** si cumple todos estos puntos:
 
-**Total: 100 %**
+- **Migración inicial creada**: la migración `create_employees_table` se ha generado correctamente y contiene los campos indicados.
+- **Migración de modificación**: se ha creado y ejecutado correctamente la migración que añade el campo `salary`.
+- **Modelo `Employee` configurado**: el modelo está correctamente vinculado a la tabla `employees` y usa `emp_id` como clave primaria.
+- **Comprensión del modelo**: el alumno demuestra entender el uso de propiedades como `$fillable`, `$primaryKey` o `$incrementing`.
+- **Prueba funcional**: se demuestra que la inserción de un registro en la tabla se realiza correctamente.
+
+Si falta alguno, la actividad queda como **No hecho**.

@@ -13,12 +13,12 @@ El objetivo de esta práctica es que el alumno despliegue su aplicación Laravel
 3. **Incluye el enlace a tu aplicación desplegada** en el documento, para que podamos comprobar que el despliegue ha sido exitoso.
 4. **Sube el archivo PDF** con la documentación a la plataforma indicada.
 
-## Rúbrica de evaluación
+## Calificación
 
-| Criterio | Descripción | Peso |
-|---|---|---|
-| **Despliegue correcto** | Aplicación correctamente desplegada en **InfinityFree** o **Render**. | 80% |
-| **Enlace funcional** | Enlace activo a la aplicación desplegada. | 10% |
-| **Documentación clara** | Documentación concisa que describe el proceso de despliegue. | 10% |
+Esta actividad es **voluntaria** y se califica como **Hecho / No hecho**. Si está **hecha**, sube la nota de las actividades (sin pasar del máximo). Está hecha si cumple todos estos puntos:
 
-**Total: 100%**
+- **Despliegue correcto**: aplicación correctamente desplegada en **InfinityFree** o **Render**.
+- **Enlace funcional**: enlace activo a la aplicación desplegada.
+- **Documentación clara**: documentación concisa que describe el proceso de despliegue.
+
+Si falta alguno, la actividad queda como **No hecho**.

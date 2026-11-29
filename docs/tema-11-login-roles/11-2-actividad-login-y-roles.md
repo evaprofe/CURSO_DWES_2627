@@ -21,6 +21,10 @@ Añadir a tu tienda en Laravel el registro y el login de usuarios, y conseguir q
 - **A2.** Crea una página `/admin/usuarios`, protegida con `auth` y `admin`, que liste los usuarios con su rol.
 - **A3.** Escribe un test de Feature que compruebe que un usuario normal recibe 403 al entrar en `/product/create`. Pista: `$this->actingAs($user)->get('/product/create')->assertForbidden();`
 
+## Calificación
+
+Esta actividad se califica como **Hecho / No hecho**. Está **hecha** si se cumplen los 8 puntos de «Lo que tienes que hacer» y la tabla del paso 7 tiene todas las pruebas con «Sí». Las ampliaciones son opcionales y no cambian la calificación. Si falta algo, la actividad queda como **No hecho**.
+
 ## Entrega en Aules
 
 Sube un archivo **`Readme.txt`** con:

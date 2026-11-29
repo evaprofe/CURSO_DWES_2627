@@ -160,14 +160,14 @@ Sube a la plataforma de Aules:
 
 ---
 
-## Rúbrica de evaluación
+## Calificación
 
-| Criterio | Descripción | Peso |
-|---|---|---|
-| **Rutas definidas** | Las rutas CRUD están definidas correctamente en `routes/web.php`. | 20 % |
-| **Controlador implementado** | El controlador `ProductController` tiene los métodos CRUD implementados correctamente. | 25 % |
-| **Vistas Blade** | Las vistas están correctamente estructuradas para mostrar y manejar los productos. | 25 % |
-| **Prueba del CRUD** | El CRUD funciona correctamente: crea, edita, muestra y elimina productos sin errores. | 20 % |
-| **Claridad en la entrega** | El código está organizado y la entrega incluye capturas de pantalla claras de cada operación CRUD. | 10 % |
+Esta actividad se califica como **Hecho / No hecho**. Está **hecha** si cumple todos estos puntos:
 
-**Total: 100 %**
+- **Rutas definidas**: las rutas CRUD están definidas correctamente en `routes/web.php`.
+- **Controlador implementado**: el controlador `ProductController` tiene los métodos CRUD implementados correctamente.
+- **Vistas Blade**: las vistas están correctamente estructuradas para mostrar y manejar los productos.
+- **Prueba del CRUD**: el CRUD funciona correctamente: crea, edita, muestra y elimina productos sin errores.
+- **Claridad en la entrega**: el código está organizado y la entrega incluye capturas de pantalla claras de cada operación CRUD.
+
+Si falta alguno, la actividad queda como **No hecho**.

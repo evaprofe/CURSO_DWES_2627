@@ -167,17 +167,17 @@ Sube a la plataforma:
 
 ---
 
-## Rúbrica de evaluación
+## Calificación
 
-| Criterio | Descripción | Peso |
-|---|---|---|
-| **Controlador creado** | Implementa los métodos solicitados con la lógica de ordenación/filtrado. | 25 % |
-| **Rutas definidas** | Las cuatro rutas existen y funcionan con las URLs indicadas. | 20 % |
-| **Ordenaciones correctas** | Listado por ID y por apellidos/nombre cumplen el criterio. | 20 % |
-| **Subconjuntos correctos** | Filtros por inicial “A” y por año 1990 devuelven resultados coherentes. | 20 % |
-| **Vista y presentación** | Tabla con 5 columnas correctas, total visible y manejo de vacío adecuado. | 10 % |
-| **Claridad global** | Entrega ordenada, capturas legibles y sin ambigüedades. | 5 % |
+Esta actividad se califica como **Hecho / No hecho**. Está **hecha** si cumple todos estos puntos:
 
-**Total: 100 %**
+- **Controlador creado**: implementa los métodos solicitados con la lógica de ordenación/filtrado.
+- **Rutas definidas**: las cuatro rutas existen y funcionan con las URLs indicadas.
+- **Ordenaciones correctas**: listado por ID y por apellidos/nombre cumplen el criterio.
+- **Subconjuntos correctos**: filtros por inicial “A” y por año 1990 devuelven resultados coherentes.
+- **Vista y presentación**: tabla con 5 columnas correctas, total visible y manejo de vacío adecuado.
+- **Claridad global**: entrega ordenada, capturas legibles y sin ambigüedades.
+
+Si falta alguno, la actividad queda como **No hecho**.
 
 ---

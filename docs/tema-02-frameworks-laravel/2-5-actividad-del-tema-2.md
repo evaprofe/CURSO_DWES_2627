@@ -47,13 +47,13 @@ El objetivo de esta actividad es que puedas crear un proyecto Laravel desde cero
         - El código HTML de cada una de las vistas creadas.
         - Pantallazos de las tres vistas renderizadas en el navegador.
 
-5. **Rubrica**:
+5. **Calificación**:
 
-    - La actividad será evaluada en base a los siguientes criterios:
+    - La actividad se califica como **Hecho / No hecho**. Está **hecha** si cumple todos estos puntos (si falta alguno, queda como **No hecho**):
 
-        - Estructura adecuada de las vistas Blade. (20%)
-        - Definición correcta de las rutas en `web.php`. (30%)
-        - Acceso a las vistas a través de las rutas definidas. (30%)
-        - Presentación clara y organizada del documento entregado. (20%)
+        - Estructura adecuada de las vistas Blade.
+        - Definición correcta de las rutas en `web.php`.
+        - Acceso a las vistas a través de las rutas definidas.
+        - Presentación clara y organizada del documento entregado.
 
 Busca en el aula virtual la tarea de la actividad del tema 2 y sube el documento pdf con la actividad realizada.

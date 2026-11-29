@@ -179,14 +179,14 @@ Crea un pdf con los siguientes contenidos:
 - Un breve archivo `README.md` explicando las rutas y cómo probarlas
 - Añade al pdf el código de la migración, el modelo, el controlador, la clase Resource y la clase Request
 
-## Rúbrica de evaluación
+## Calificación
 
-| Criterio | Descripción | Peso |
-|---|---|---|
-| **Estructura del proyecto y rutas** | Configura correctamente las rutas API y el controlador con los métodos CRUD. | 15 % |
-| **Migración y modelo** | La tabla y el modelo `Product` están correctamente definidos y funcionales. | 20 % |
-| **Validación de datos** | Implementa correctamente `ProductRequest` y usa `$request->validated()` en lugar de `$request->all()`. | 20 % |
-| **Formato de salida (Resource)** | Devuelve las respuestas formateadas correctamente usando `ProductResource`. | 20 % |
-| **Pruebas y funcionamiento general** | Todas las operaciones CRUD funcionan y devuelven los códigos HTTP adecuados. | 25 % |
+Esta actividad se califica como **Hecho / No hecho**. Está **hecha** si cumple todos estos puntos:
 
-**Total:** 100 %
+- **Estructura del proyecto y rutas**: configura correctamente las rutas API y el controlador con los métodos CRUD.
+- **Migración y modelo**: la tabla y el modelo `Product` están correctamente definidos y funcionales.
+- **Validación de datos**: implementa correctamente `ProductRequest` y usa `$request->validated()` en lugar de `$request->all()`.
+- **Formato de salida (Resource)**: devuelve las respuestas formateadas correctamente usando `ProductResource`.
+- **Pruebas y funcionamiento general**: todas las operaciones CRUD funcionan y devuelven los códigos HTTP adecuados.
+
+Si falta alguno, la actividad queda como **No hecho**.
