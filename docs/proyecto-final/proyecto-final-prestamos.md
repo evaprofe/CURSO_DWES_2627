@@ -205,22 +205,22 @@ El 15 o el 17/02 enseñarás tu aplicación funcionando y responderás preguntas
 
 ## 8. Cómo se evalúa
 
-El proyecto se califica sobre 100 con esta guía de evaluación (es la misma que verás en Aules):
+El proyecto se califica **sobre 10** con esta guía de evaluación (es la misma que verás en Aules):
 
 | Criterio | Fase | Puntos |
 |---|---|---|
-| Entorno, repositorio y commits por fase | 0 | 5 |
-| Diseño: layout, partials y componentes | 1 | 8 |
-| Migraciones, modelos y relaciones | 2 | 12 |
-| Datos de prueba: factories y seeders | 3 | 8 |
-| Catálogo público | 4 | 8 |
-| Gestión del administrador (CRUD, validaciones, middleware, regla 4) | 5 | 14 |
-| Préstamos y reglas de negocio (reglas 1, 2, 3, 5 y propietario) | 6 | 15 |
-| API REST con Sanctum y `prestamos.rest` | 7 | 15 |
-| README | 8 | 5 |
-| Defensa oral | — | 10 |
-| **Total** | | **100** |
+| Entorno, repositorio y commits por fase | 0 | 0,5 |
+| Diseño: layout, partials y componentes | 1 | 0,8 |
+| Migraciones, modelos y relaciones | 2 | 1,2 |
+| Datos de prueba: factories y seeders | 3 | 0,8 |
+| Catálogo público | 4 | 0,8 |
+| Gestión del administrador (CRUD, validaciones, middleware, regla 4) | 5 | 1,4 |
+| Préstamos y reglas de negocio (reglas 1, 2, 3, 5 y propietario) | 6 | 1,5 |
+| API REST con Sanctum y `prestamos.rest` | 7 | 1,5 |
+| README | 8 | 0,5 |
+| Defensa oral | — | 1 |
+| **Total** | | **10** |
 
 - Lo que no sepas explicar en la defensa no cuenta, aunque funcione.
 - Una regla que acaba en un error 500 en lugar de un mensaje cuenta como no hecha.
-- El despliegue en Render es voluntario y se valora aparte, como mejora de nota.
+- **Render (voluntario):** hasta **1 punto más** como mejora de nota. Se suma a la nota del proyecto, que como máximo queda en 10.
