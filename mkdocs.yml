@@ -105,5 +105,7 @@ nav:
   - "11. Login y Roles":
       - "11.1 Login y roles con Breeze": tema-11-login-roles/11-1-login-y-roles.md
       - "📝 Actividad 11 · Login y roles en tu tienda": tema-11-login-roles/11-2-actividad-login-y-roles.md
+  - "🏁 Proyecto final":
+      - "Gestión de préstamos": proyecto-final/proyecto-final-prestamos.md
 
 copyright: IES JUAN DE GARAY - 2º DWES · Curso original de Beteta adaptado por Eva María Gómez Abad
